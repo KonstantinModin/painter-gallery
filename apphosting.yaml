@@ -4,7 +4,7 @@ runConfig:
   cpu: 1
   memoryMiB: 512
   minInstances: 0 # scale to zero when nobody visits (cheapest)
-  maxInstances: 2 # hard cap so a traffic spike can't run up the bill
+  maxInstances: 1 # hard cap so a traffic spike can't run up the bill
   concurrency: 80
 
 env:
