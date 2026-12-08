@@ -1,0 +1,36 @@
+# Firebase App Hosting config — https://firebase.google.com/docs/app-hosting/configure
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  minInstances: 0   # scale to zero when nobody visits (cheapest)
+  maxInstances: 2   # hard cap so a traffic spike can't run up the bill
+  concurrency: 80
+
+env:
+  # Name of the Storage bucket (Firebase console → Storage), e.g. my-project.firebasestorage.app
+  - variable: FIREBASE_STORAGE_BUCKET
+    value: REPLACE_ME.firebasestorage.app
+    availability: [RUNTIME]
+
+  # Public values baked into the page at build time
+  - variable: NEXT_PUBLIC_ARTIST_NAME
+    value: REPLACE_ME
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_CONTACT_EMAIL
+    value: REPLACE_ME
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_INSTAGRAM
+    value: ""
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_WHATSAPP
+    value: ""
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_TELEGRAM
+    value: ""
+    availability: [BUILD, RUNTIME]
+
+  # Admin password lives in Secret Manager, never in this file:
+  #   firebase apphosting:secrets:set ADMIN_PASSWORD
+  - variable: ADMIN_PASSWORD
+    secret: ADMIN_PASSWORD
+    availability: [RUNTIME]

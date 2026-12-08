@@ -1,0 +1,28 @@
+# dependencies & build output
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets — never commit (keep .env.example instead)
+.env
+.env.*
+!.env.example
+*-firebase-adminsdk-*.json
+service-account*.json
+
+# local data (old disk storage, test paintings)
+data/
+
+# Firebase local files
+.firebase/
+firebase-debug.log*
+firestore-debug.log
+ui-debug.log
+
+# logs, OS & editor junk
+npm-debug.log*
+.DS_Store
+.idea
+.vscode
