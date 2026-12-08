@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPainting } from "@/lib/storage";
 import { formatPrice } from "@/lib/format";
 import ImageCarousel from "@/components/ImageCarousel";
+import { CONTACT_EMAIL } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export default async function PaintingPage({ params }: Props) {
   const p = await getPainting((await params).id);
   if (!p) notFound();
 
-  const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+  const contact = CONTACT_EMAIL || undefined;
   const facts = [
     ["Medium", p.medium],
     ["Size", p.size],

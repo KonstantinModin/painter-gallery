@@ -1,13 +1,15 @@
+import { CONTACT_EMAIL, INSTAGRAM, TELEGRAM, WHATSAPP } from "./constants";
+
 /**
- * Contact links shown in the footer. Set them in .env — a link is only shown
- * when its value is filled in, so leave one empty to hide it.
+ * Contact links shown in the footer. Values are set in lib/constants.ts — a link
+ * is only shown when its value is filled in, so leave one empty to hide it.
  */
 const clean = (v?: string) => v?.trim() || undefined;
 
-const ig = clean(process.env.NEXT_PUBLIC_INSTAGRAM)?.replace(/^@/, "");
-const wa = clean(process.env.NEXT_PUBLIC_WHATSAPP)?.replace(/\D/g, ""); // digits only, with country code
-const tg = clean(process.env.NEXT_PUBLIC_TELEGRAM)?.replace(/^@/, "");
-const email = clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
+const ig = clean(INSTAGRAM)?.replace(/^@/, "");
+const wa = clean(WHATSAPP)?.replace(/\D/g, ""); // digits only, with country code
+const tg = clean(TELEGRAM)?.replace(/^@/, "");
+const email = clean(CONTACT_EMAIL);
 
 export type ContactKind = "instagram" | "whatsapp" | "telegram" | "email";
 export type Contact = { kind: ContactKind; label: string; handle: string; href: string };

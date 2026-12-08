@@ -5,8 +5,7 @@ import Logo from "@/components/Logo";
 import BackButton from "@/components/BackButton";
 import { ContactIcon } from "@/components/Icons";
 import { CONTACTS } from "@/lib/contacts";
-
-const ARTIST = process.env.NEXT_PUBLIC_ARTIST_NAME ?? "Anastasia Modina";
+import { ARTIST_NAME as ARTIST } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: { default: `${ARTIST} — Paintings`, template: `%s · ${ARTIST}` },

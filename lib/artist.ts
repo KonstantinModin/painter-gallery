@@ -1,9 +1,9 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
+export { ARTIST_NAME } from "./constants";
 
-/** Everything the hero shows — edit here (or via env) instead of in JSX. */
-export const ARTIST_NAME = process.env.NEXT_PUBLIC_ARTIST_NAME ?? "Anastasia Modina";
+/** Everything the hero shows — edit here (name is in lib/constants.ts) instead of in JSX. */
 export const ARTIST_TAGLINE = "Original oil paintings of light, water and quiet places.";
 export const ARTIST_BIO =
   "I paint on location and finish in the studio — harbours at dusk, gardens after rain, rooms in the late afternoon. Every work here is a one-of-a-kind original.";

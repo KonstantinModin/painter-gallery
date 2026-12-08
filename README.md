@@ -10,7 +10,7 @@ Mobile-first portfolio for a painter:
 
 ```bash
 npm install
-cp .env.example .env.local   # then set ADMIN_PASSWORD
+echo 'ADMIN_PASSWORD=choose-a-password' > .env.local
 npm run dev                  # http://localhost:3000  ·  studio: http://localhost:3000/admin
 ```
 
@@ -34,17 +34,18 @@ Production: `npm run build && npm start`.
 ### Local setup
 
 1. Firebase console → Project settings → Service accounts → **Generate new private key**.
-2. Put it on ONE line in `.env.local` (git-ignored) together with the bucket name:
+2. Put it on ONE line in `.env.local` (git-ignored):
 
 ```
 FIREBASE_SERVICE_ACCOUNT={"type":"service_account",...}
-FIREBASE_STORAGE_BUCKET=your-project.firebasestorage.app
 ```
+
+The bucket name goes in `lib/constants.ts` (`STORAGE_BUCKET`).
 
 ### Deploy (Firebase App Hosting)
 
-1. Fill in `apphosting.yaml` (bucket name, public `NEXT_PUBLIC_*` values).
-2. `firebase apphosting:secrets:set ADMIN_PASSWORD`
+1. Fill in `lib/constants.ts` (artist name, contacts, bucket name). Not secret, so it lives in code.
+2. `firebase apphosting:secrets:set ADMIN_PASSWORD` — the only secret; `apphosting.yaml` just references it by name.
 3. Push the code to GitHub and create the backend in Firebase console → App Hosting (or `firebase apphosting:backends:create`). Every push to the live branch redeploys.
 4. Set a budget alert in Google Cloud Billing.
 
@@ -67,10 +68,10 @@ lib/
 
 ## Notes
 
-- **Footer contacts:** set `NEXT_PUBLIC_INSTAGRAM`, `NEXT_PUBLIC_WHATSAPP` (digits with country code), `NEXT_PUBLIC_TELEGRAM` and `NEXT_PUBLIC_CONTACT_EMAIL` in `.env`; empty ones are hidden.
+- **Footer contacts:** set Instagram, WhatsApp (digits with country code), Telegram and e-mail in `lib/constants.ts`; empty ones are hidden.
 - **Logo:** put `public/logo.svg` (or `.png`) to replace the drawn monogram.
 - **Painter's photo:** put it in `public/artist.jpg` (or `.png` / `.webp`) — it's picked up automatically; until then a placeholder shows. Tagline and intro text live in `lib/artist.ts`.
 
 - Uploads accept JPEG, PNG, WebP, AVIF up to 25 MB per submit (`next.config.ts`). Phone photos are large — for faster pages consider resizing on upload with `sharp`, or use Cloudinary.
 - Leave **Price** empty to show "Price on request"; tick **Already sold** to show "Sold" and hide the Enquire button.
-- Set `NEXT_PUBLIC_CONTACT_EMAIL` to enable the Enquire button, `NEXT_PUBLIC_ARTIST_NAME` for the header.
+- Set `CONTACT_EMAIL` in `lib/constants.ts` to enable the Enquire button, `ARTIST_NAME` for the header.
