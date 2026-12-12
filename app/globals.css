@@ -189,14 +189,14 @@ html { scroll-behavior: smooth; }
 
 .hero {
   position: relative;
-  display: grid; gap: 20px;
-  padding: 0 0 48px;
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 0 0 32px;
   min-height: calc(100svh - 56px); /* fill the first screen below the sticky header */
-  align-content: start;
 }
 .hero-photo {
   margin: 0 calc(-1 * var(--gutter)); /* edge to edge on phones */
-  height: min(46svh, 125vw); /* full width; leaves room for name + button on the first screen */
+  flex: 1 0 auto; /* the photo absorbs the spare height, so the text and button sit at the bottom of the first screen */
+  height: min(46svh, 125vw); min-height: 46svh; max-height: 75svh;
   background: var(--line); overflow: hidden;
 }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
@@ -218,12 +218,12 @@ html { scroll-behavior: smooth; }
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: 1fr 1.05fr; align-items: center; align-content: center;
+    display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; align-content: center;
     gap: 56px; padding: 32px 0 72px;
   }
   .hero-photo {
     order: 2; margin: 0; border-radius: var(--radius);
-    height: auto; aspect-ratio: 4 / 5;
+    flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 5;
     max-height: calc(100svh - 160px); justify-self: end; width: 100%;
     box-shadow: 0 30px 60px -30px rgb(0 0 0 / .35);
   }
