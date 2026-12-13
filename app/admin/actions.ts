@@ -27,24 +27,33 @@ export async function uploadPainting(_: FormState, form: FormData): Promise<Form
   const priceRaw = String(form.get("price") ?? "").trim();
   const files = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
 
-  if (!title) return { error: "Title is required." };
+  const height = Number(form.get("height"));
+  const width = Number(form.get("width"));
   if (files.length === 0) return { error: "Add at least one photo." };
+  if (!title) return { error: "Title is required." };
+  if (!description) return { error: "Description is required." };
+  if (!(height > 0)) return { error: "Height is required." };
+  if (!(width > 0)) return { error: "Width is required." };
+  const medium = String(form.get("medium") ?? "").trim();
+  if (!medium) return { error: "Medium is required." };
+  const year = Number(form.get("year"));
+  if (!Number.isInteger(year) || year < 1900 || year > 2100) return { error: "Year must be between 1900 and 2100." };
+  const size = `${height} × ${width} cm`; // stored as a readable string, e.g. "60 × 80 cm"
   const price = priceRaw === "" ? null : Number(priceRaw);
   if (price !== null && (!Number.isFinite(price) || price < 0)) return { error: "Price must be a number." };
 
   try {
     const images = [];
     for (const f of files) images.push(await saveImage(f)); // keeps the painter's photo order
-    const yearRaw = String(form.get("year") ?? "").trim();
     await createPainting(
       {
         title,
         description,
         price,
         currency: String(form.get("currency") ?? "EUR"),
-        medium: String(form.get("medium") ?? "").trim() || undefined,
-        size: String(form.get("size") ?? "").trim() || undefined,
-        year: yearRaw ? Number(yearRaw) : undefined,
+        medium,
+        size,
+        year,
         sold: form.get("sold") === "on",
       },
       images,

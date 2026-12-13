@@ -1,7 +1,18 @@
-import { ARTIST_BIO, ARTIST_NAME, ARTIST_TAGLINE, artistPhoto } from "@/lib/artist";
+import {
+  ARTIST_BIO,
+  ARTIST_NAME,
+  ARTIST_TAGLINE,
+  getArtistPhoto,
+} from "@/lib/artist";
 
-export default function Hero({ available, total }: { available: number; total: number }) {
-  const photo = artistPhoto();
+export default function Hero({
+  available,
+  total,
+}: {
+  available: number;
+  total: number;
+}) {
+  const photo = getArtistPhoto();
 
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -9,7 +20,11 @@ export default function Hero({ available, total }: { available: number; total: n
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={photo.src}
-          alt={photo.isPlaceholder ? "" : `Portrait of ${ARTIST_NAME} in the studio`}
+          alt={
+            photo.isPlaceholder
+              ? ""
+              : `Portrait of ${ARTIST_NAME} in the studio`
+          }
           fetchPriority="high"
           decoding="async"
         />
@@ -28,13 +43,19 @@ export default function Hero({ available, total }: { available: number; total: n
           {total > 0 && (
             <p className="hero-count">
               {total} {total === 1 ? "work" : "works"}
-              {available > 0 && available < total && <> · {available} available</>}
+              {available > 0 && available < total && (
+                <> · {available} available</>
+              )}
             </p>
           )}
         </div>
       </div>
 
-      <a href="#paintings" className="scroll-cue" aria-label="Scroll to the paintings">
+      <a
+        href="#paintings"
+        className="scroll-cue"
+        aria-label="Scroll to the paintings"
+      >
         <span />
       </a>
     </section>

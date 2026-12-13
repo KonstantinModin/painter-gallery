@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 /**
- * Shown in the header on painting pages. If the visitor came from the gallery,
+ * Shown in the header on painting pages and in the studio (where it always goes to the home page). If the visitor came from the gallery,
  * it goes back in history (same scroll position). If they landed straight on
  * the painting (shared link), it takes them to the gallery instead.
  */
@@ -20,16 +20,17 @@ export default function BackButton() {
   }, [pathname]);
 
   // Keep an empty slot of the same size on other pages, so the logo never shifts.
-  if (!pathname.startsWith("/paintings/")) return <span className="back-slot" aria-hidden="true" />;
+  const isAdmin = pathname.startsWith("/admin");
+  if (!isAdmin && !pathname.startsWith("/paintings/")) return <span className="back-slot" aria-hidden="true" />;
 
   return (
     <Link
-      href="/#paintings"
+      href={isAdmin ? "/" : "/#paintings"}
       className="back-btn"
-      aria-label="Back to all paintings"
+      aria-label={isAdmin ? "Back to the home page" : "Back to all paintings"}
       title="Back"
       onClick={(e) => {
-        if (navigatedInApp.current) {
+        if (!isAdmin && navigatedInApp.current) {
           e.preventDefault();
           router.back();
         }

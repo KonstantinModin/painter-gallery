@@ -1,7 +1,7 @@
-import { ABOUT, ABOUT_TITLE, ARTIST_NAME, aboutPhoto } from "@/lib/artist";
+import { ABOUT, ABOUT_TITLE, ARTIST_NAME, getAboutPhoto } from "@/lib/artist";
 
 export default function About() {
-  const photo = aboutPhoto();
+  const photo = getAboutPhoto();
 
   return (
     <section id="about" className="about" aria-labelledby="about-title">
@@ -16,7 +16,9 @@ export default function About() {
       </figure>
       <div className="about-text">
         <p className="eyebrow">{ARTIST_NAME}</p>
-        <h2 id="about-title" className="section-title">{ABOUT_TITLE}</h2>
+        <h2 id="about-title" className="section-title">
+          {ABOUT_TITLE}
+        </h2>
         {ABOUT.map((para, i) => (
           <p key={i}>{para}</p>
         ))}
