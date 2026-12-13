@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "crypto";
 import { bucket, firestore } from "./firebase";
+import * as local from "./local-storage";
 import type { NewPainting, Painting } from "./types";
 
 /**
@@ -12,7 +13,18 @@ import type { NewPainting, Painting } from "./types";
  * Photos get a download token, so their URLs are public and permanent without
  * any bucket permission changes. The rest of the app only calls the functions
  * exported here.
+ *
+ * Local development: `npm run dev` without FIREBASE_SERVICE_ACCOUNT in
+ * .env.local uses plain files in data/ instead (lib/local-storage.ts), so it
+ * works out of the box and can never touch the live site's data. Set
+ * FIREBASE_SERVICE_ACCOUNT to develop against real Firebase. Production
+ * always uses Firebase.
  */
+
+/** True only for `next dev` without a Firebase key. */
+export function isLocalStorage(): boolean {
+  return process.env.NODE_ENV === "development" && !process.env.FIREBASE_SERVICE_ACCOUNT;
+}
 
 const COLLECTION = "paintings";
 
@@ -25,17 +37,20 @@ const ALLOWED = new Map([
 
 /** Newest first. */
 export async function listPaintings(): Promise<Painting[]> {
+  if (isLocalStorage()) return local.listPaintings();
   const snap = await firestore().collection(COLLECTION).orderBy("createdAt", "desc").get();
   return snap.docs.map((d) => d.data() as Painting);
 }
 
 export async function getPainting(id: string): Promise<Painting | undefined> {
+  if (isLocalStorage()) return local.getPainting(id);
   const snap = await firestore().collection(COLLECTION).doc(id).get();
   return snap.exists ? (snap.data() as Painting) : undefined;
 }
 
 /** Uploads one photo and returns its public URL. */
 export async function saveImage(file: File): Promise<string> {
+  if (isLocalStorage()) return local.saveImage(file);
   const ext = ALLOWED.get(file.type);
   if (!ext) throw new Error(`Unsupported image type: ${file.type || "unknown"}`);
 
@@ -61,6 +76,7 @@ function objectName(url: string): string | undefined {
 }
 
 export async function createPainting(data: NewPainting, images: string[]): Promise<Painting> {
+  if (isLocalStorage()) return local.createPainting(data, images);
   const painting: Painting = {
     ...data,
     id: randomUUID().slice(0, 8),
@@ -72,6 +88,7 @@ export async function createPainting(data: NewPainting, images: string[]): Promi
 }
 
 export async function deletePainting(id: string): Promise<void> {
+  if (isLocalStorage()) return local.deletePainting(id);
   const target = await getPainting(id);
   if (!target) return;
   await firestore().collection(COLLECTION).doc(id).delete();
