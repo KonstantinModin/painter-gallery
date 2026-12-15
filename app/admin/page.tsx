@@ -4,7 +4,7 @@ import { isAdmin } from "@/lib/auth";
 import { listPaintings } from "@/lib/storage";
 import { formatPrice } from "@/lib/format";
 import { logout, removePainting } from "./actions";
-import { LoginForm, UploadForm } from "./forms";
+import { LoginForm, PaintingForm } from "./forms";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Studio", robots: { index: false } };
@@ -30,7 +30,7 @@ export default async function AdminPage() {
         </form>
       </div>
 
-      <UploadForm />
+      <PaintingForm />
 
       <h2 className="admin-sub">On the site ({paintings.length})</h2>
       <ul className="admin-list">
@@ -44,6 +44,9 @@ export default async function AdminPage() {
                 {formatPrice(p)} · {p.images.length} photo{p.images.length === 1 ? "" : "s"}
               </small>
             </div>
+            <Link className="link-btn" href={`/admin/edit/${p.id}`}>
+              Edit
+            </Link>
             <form action={removePainting}>
               <input type="hidden" name="id" value={p.id} />
               <button className="link-btn danger" aria-label={`Delete ${p.title}`}>

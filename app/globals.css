@@ -1,8 +1,8 @@
 /* Mobile-first: base styles target phones; media queries add columns on larger screens. */
 
 :root {
-  --bg: #f6f2ea;
-  --surface: #fffdf8;
+  --bg: #ffffff;
+  --surface: #ffffff;
   --ink: #1d1a17;
   --muted: #6f675d;
   --line: #e4ddd0;
@@ -272,3 +272,15 @@ html { scroll-behavior: smooth; }
   .about { grid-template-columns: 200px 1fr; gap: 48px; align-items: start; padding-top: 56px; }
   .about-photo { width: 200px; position: sticky; top: 88px; }
 }
+
+/* Photo list in the painting form: reorder with arrows, remove with ✕ */
+.photo-hint { margin: 10px 0 8px; color: var(--muted); font-size: .85rem; }
+.photo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.photo-list li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.photo-list img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.cover-tag { position: absolute; top: 6px; left: 6px; background: var(--accent); color: #fff; font-size: .7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.photo-actions { display: flex; justify-content: space-between; gap: 4px; padding: 6px; }
+.photo-actions button { flex: 1; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.photo-actions button:disabled { opacity: .35; cursor: default; }
+.photo-actions button.danger { color: var(--accent); }
+.admin-list .link-btn { text-decoration: none; }

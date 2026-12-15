@@ -100,3 +100,25 @@ export async function deletePainting(id: string): Promise<void> {
       .map((n) => b.file(n).delete({ ignoreNotFound: true })),
   );
 }
+
+/**
+ * Replaces a painting's fields and photo list (in the given order). Photos that
+ * are no longer in the list are deleted from Cloud Storage. Returns undefined
+ * if the painting doesn't exist.
+ */
+export async function updatePainting(id: string, data: NewPainting, images: string[]): Promise<Painting | undefined> {
+  if (isLocalStorage()) return local.updatePainting(id, data, images);
+  const old = await getPainting(id);
+  if (!old) return undefined;
+  const updated: Painting = { ...data, id, images, createdAt: old.createdAt };
+  await firestore().collection(COLLECTION).doc(id).set(updated);
+  const b = bucket();
+  await Promise.all(
+    old.images
+      .filter((u) => !images.includes(u))
+      .map(objectName)
+      .filter((n): n is string => !!n)
+      .map((n) => b.file(n).delete({ ignoreNotFound: true })),
+  );
+  return updated;
+}

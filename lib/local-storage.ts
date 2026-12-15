@@ -85,3 +85,18 @@ export async function deletePainting(id: string): Promise<void> {
       .map((u) => unlink(path.join(UPLOADS_DIR, path.basename(u))).catch(() => {})),
   );
 }
+
+/** Replaces a painting's fields and photos; photos dropped from the list are deleted from disk. */
+export async function updatePainting(id: string, data: NewPainting, images: string[]): Promise<Painting | undefined> {
+  const items = await readAll();
+  const old = items.find((p) => p.id === id);
+  if (!old) return undefined;
+  const updated: Painting = { ...data, id, images, createdAt: old.createdAt };
+  await writeAll(items.map((p) => (p.id === id ? updated : p)));
+  await Promise.all(
+    old.images
+      .filter((u) => !images.includes(u) && u.startsWith("/uploads/"))
+      .map((u) => unlink(path.join(UPLOADS_DIR, path.basename(u))).catch(() => {})),
+  );
+  return updated;
+}

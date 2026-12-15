@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { isAdmin } from "@/lib/auth";
 import { getPainting } from "@/lib/storage";
 import { formatPrice } from "@/lib/format";
 import ImageCarousel from "@/components/ImageCarousel";
@@ -23,6 +25,7 @@ export default async function PaintingPage({ params }: Props) {
   const p = await getPainting((await params).id);
   if (!p) notFound();
 
+  const admin = await isAdmin();
   const contact = CONTACT_EMAIL || undefined;
   const facts = [
     ["Medium", p.medium],
@@ -54,6 +57,12 @@ export default async function PaintingPage({ params }: Props) {
             <p key={i}>{para}</p>
           ))}
         </div>
+
+        {admin && (
+          <Link className="cta" href={`/admin/edit/${p.id}`}>
+            Edit
+          </Link>
+        )}
 
         {contact && !p.sold && (
           <a
