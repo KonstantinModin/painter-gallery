@@ -13,8 +13,8 @@ export const ABOUT: string[] = [
   "Every work here is an original, signed on the back and shipped carefully wrapped. If a painting speaks to you, or you would like something made for a particular wall or place, write to me — I am always happy to talk.",
 ];
 
-const ARTIST_PHOTO = { src: "/artist.jpg", isPlaceholder: false };
-const ABOUT_PHOTO = { src: "/artist.jpg", isPlaceholder: false };
+const ARTIST_PHOTO = { src: "/artist.jpeg", isPlaceholder: false };
+const ABOUT_PHOTO = { src: "/artist.jpeg", isPlaceholder: false };
 
 export function getArtistPhoto(): { src: string; isPlaceholder: boolean } {
   return ARTIST_PHOTO;
